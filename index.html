@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing Club | Elevate Your Skills</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0B0F19',
+                        accentBlue: '#00D2FF',
+                        accentPurple: '#9D4EDD',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #00D2FF55 0deg, #9D4EDD55 180deg, #00D2FF55 360deg)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #00D2FF, #9D4EDD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00D2FF 0%, #9D4EDD 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #9D4EDD 0%, #00D2FF 100%);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            border-radius: inherit;
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid;
+            border-image: linear-gradient(to right, #00D2FF, #9D4EDD) 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 210, 255, 0.1);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Form styling */
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #00D2FF;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9D4EDD;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D2FF;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Orbs -->
+    <div class="fixed top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-accentBlue opacity-20 blur-[120px] pointer-events-none z-[-1] animate-pulse-slow"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-accentPurple opacity-20 blur-[150px] pointer-events-none z-[-1] animate-pulse-slow"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <i class="fa-solid fa-cloud text-3xl text-accentBlue"></i>
+                    <span class="font-bold text-2xl tracking-tight">Cloud<span class="text-gradient">Club</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-300 hover:text-white hover:text-accentBlue transition-colors font-medium text-sm tracking-wide">Home</a>
+                    <a href="#benefits" class="text-gray-300 hover:text-white hover:text-accentBlue transition-colors font-medium text-sm tracking-wide">Benefits</a>
+                    <a href="#events" class="text-gray-300 hover:text-white hover:text-accentBlue transition-colors font-medium text-sm tracking-wide">Events</a>
+                    <a href="#team" class="text-gray-300 hover:text-white hover:text-accentBlue transition-colors font-medium text-sm tracking-wide">Team</a>
+                    <a href="#join" class="btn-primary text-white px-6 py-2.5 rounded-full font-semibold text-sm tracking-wide ml-4">Join Club</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-gray-800 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-3 shadow-xl">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Home</a>
+                <a href="#benefits" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Benefits</a>
+                <a href="#events" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Events</a>
+                <a href="#team" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Team</a>
+                <a href="#join" class="block w-full text-center mt-4 btn-primary text-white px-6 py-3 rounded-md font-bold">Join Club</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left space-y-8">
+                    <div class="inline-block px-4 py-1.5 rounded-full glass-card border border-accentBlue/30 text-accentBlue text-sm font-semibold tracking-wider uppercase mb-2">
+                        <i class="fa-solid fa-rocket mr-2"></i> The Future is Serverless
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                        Elevate Your Skills <br> to the <span class="text-gradient">Cloud</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Join an elite community of tech enthusiasts exploring AWS, Google Cloud, and Azure. Build real-world architectures, get certified, and launch your career into the stratosphere.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#join" class="btn-primary text-white px-8 py-4 rounded-lg font-bold text-lg text-center flex items-center justify-center gap-2">
+                            Register Now <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#events" class="px-8 py-4 rounded-lg font-bold text-lg text-center border-2 border-transparent relative group">
+                            <span class="absolute inset-0 border-2 border-transparent group-hover:border-accentBlue rounded-lg transition-colors"></span>
+                            <span class="text-gray-300 group-hover:text-white z-10 relative">Explore Tracks</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic (Abstract Cloud) -->
+                <div class="relative hidden lg:block h-[500px] w-full animate-float flex justify-center items-center">
+                    <!-- Abstract glowing tech rings representing cloud architecture -->
+                    <div class="absolute w-[400px] h-[400px] rounded-full border border-accentBlue/20 flex items-center justify-center shadow-[0_0_50px_rgba(0,210,255,0.1)]">
+                        <div class="absolute w-[300px] h-[300px] rounded-full border border-accentPurple/30 flex items-center justify-center shadow-[0_0_50px_rgba(157,78,221,0.2)]">
+                            <div class="absolute w-[200px] h-[200px] rounded-full bg-gradient-to-tr from-accentBlue/20 to-accentPurple/20 backdrop-blur-md border border-white/10 flex items-center justify-center">
+                                <i class="fa-solid fa-server text-6xl text-white opacity-80"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Tech Icons -->
+                    <div class="absolute top-[20%] right-[10%] w-12 h-12 glass-card rounded-xl flex items-center justify-center animate-bounce" style="animation-duration: 3s;">
+                        <i class="fa-brands fa-aws text-2xl text-white"></i>
+                    </div>
+                    <div class="absolute bottom-[20%] left-[10%] w-12 h-12 glass-card rounded-xl flex items-center justify-center animate-bounce" style="animation-duration: 4s;">
+                        <i class="fa-brands fa-google text-xl text-white"></i>
+                    </div>
+                    <div class="absolute top-[50%] right-[-5%] w-12 h-12 glass-card rounded-xl flex items-center justify-center animate-bounce" style="animation-duration: 3.5s;">
+                        <i class="fa-brands fa-docker text-2xl text-white"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid Section -->
+    <section id="benefits" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-3xl md:text-5xl font-bold">Why Join <span class="text-gradient">Our Club?</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Unlock exclusive resources, mentorship, and practical experience to become an industry-ready cloud engineer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-full bg-accentBlue/10 flex items-center justify-center mb-6 group-hover:bg-accentBlue/20 transition-colors">
+                        <i class="fa-solid fa-laptop-code text-2xl text-accentBlue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Hands-on Labs</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Gain access to premium sandbox environments. Build deployments, manage Kubernetes clusters, and learn by doing.</p>
+                </div>
+                <!-- Benefit 2 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-full bg-accentPurple/10 flex items-center justify-center mb-6 group-hover:bg-accentPurple/20 transition-colors">
+                        <i class="fa-solid fa-certificate text-2xl text-accentPurple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Global Certifications</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Structured study groups and free vouchers for AWS Cloud Practitioner and Google Cloud Associate exams.</p>
+                </div>
+                <!-- Benefit 3 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-full bg-accentBlue/10 flex items-center justify-center mb-6 group-hover:bg-accentBlue/20 transition-colors">
+                        <i class="fa-solid fa-code-branch text-2xl text-accentBlue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cloud Hackathons</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Participate in intense 48-hour sprints to build scalable architectures and compete for amazing tech prizes.</p>
+                </div>
+                <!-- Benefit 4 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-full bg-accentPurple/10 flex items-center justify-center mb-6 group-hover:bg-accentPurple/20 transition-colors">
+                        <i class="fa-solid fa-user-astronaut text-2xl text-accentPurple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Industry Mentorship</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Connect with alumni and professionals working at top tech giants for guidance, resume reviews, and referrals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Timeline -->
+    <section id="events" class="py-24 relative z-10 bg-black/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-3xl md:text-5xl font-bold">Upcoming <span class="text-gradient">Bootcamps</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Mark your calendars. Here is what we have planned for this semester.</p>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-700 before:to-transparent">
+                
+                <!-- Event 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-accentBlue bg-darkBg shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <div class="w-3 h-3 bg-accentBlue rounded-full"></div>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-accentBlue font-bold text-sm">Oct 15, 2024</span>
+                            <span class="bg-blue-500/10 text-blue-400 text-xs px-2 py-1 rounded-full border border-blue-500/20">Beginner</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">AWS Essentials Workshop</h3>
+                        <p class="text-gray-400 text-sm mb-4">Learn the core AWS services: EC2, S3, IAM, and VPCs. Deploy your first static website.</p>
+                        <button class="text-sm font-semibold text-white hover:text-accentBlue transition-colors flex items-center gap-2">RSVP Now <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-accentPurple bg-darkBg shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <div class="w-3 h-3 bg-accentPurple rounded-full"></div>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-accentPurple font-bold text-sm">Nov 02, 2024</span>
+                            <span class="bg-purple-500/10 text-purple-400 text-xs px-2 py-1 rounded-full border border-purple-500/20">Intermediate</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Google Cloud Data Engineering</h3>
+                        <p class="text-gray-400 text-sm mb-4">Hands-on lab covering BigQuery, Dataflow, and Pub/Sub. Build a real-time data pipeline.</p>
+                        <button class="text-sm font-semibold text-white hover:text-accentPurple transition-colors flex items-center gap-2">RSVP Now <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-600 bg-darkBg shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <div class="w-3 h-3 bg-gray-500 rounded-full"></div>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl opacity-75">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-400 font-bold text-sm">Nov 20, 2024</span>
+                            <span class="bg-red-500/10 text-red-400 text-xs px-2 py-1 rounded-full border border-red-500/20">Advanced</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">DevOps & CI/CD Bootcamp</h3>
+                        <p class="text-gray-400 text-sm mb-4">Master Docker, Kubernetes, and GitHub Actions to fully automate application deployments.</p>
+                        <span class="text-sm font-semibold text-gray-500">Registration Opens Soon</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Wall of Fame -->
+    <section id="team" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Alumni <span class="text-gradient">Wall of Fame</span></h2>
+                <p class="text-gray-400 text-lg">See where our past members are building the future.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute top-0 right-0 p-6 opacity-20">
+                        <i class="fa-solid fa-quote-right text-4xl text-accentBlue"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+J&background=00D2FF&color=fff&rounded=true" alt="Student" class="w-14 h-14 rounded-full border-2 border-accentBlue/50">
+                        <div>
+                            <h4 class="font-bold text-lg">Sarah Jenkins</h4>
+                            <p class="text-accentBlue text-sm font-medium">Cloud Architect @ Microsoft</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"The hands-on AWS labs provided by the club completely changed my career trajectory. The club mentorship helped me crack my interviews."</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute top-0 right-0 p-6 opacity-20">
+                        <i class="fa-solid fa-quote-right text-4xl text-accentPurple"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://ui-avatars.com/api/?name=David+C&background=9D4EDD&color=fff&rounded=true" alt="Student" class="w-14 h-14 rounded-full border-2 border-accentPurple/50">
+                        <div>
+                            <h4 class="font-bold text-lg">David Chen</h4>
+                            <p class="text-accentPurple text-sm font-medium">DevOps Engineer @ Google</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"Winning the Cloud Hackathon gave me the confidence to dive deep into Kubernetes. The community here is unparalleled."</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute top-0 right-0 p-6 opacity-20">
+                        <i class="fa-solid fa-quote-right text-4xl text-gray-500"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://ui-avatars.com/api/?name=Priya+M&background=333&color=fff&rounded=true" alt="Student" class="w-14 h-14 rounded-full border-2 border-gray-600/50">
+                        <div>
+                            <h4 class="font-bold text-lg">Priya Patel</h4>
+                            <p class="text-gray-400 text-sm font-medium">AWS Certified Solutions Architect</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic">"The certification study groups are phenomenal. I passed my Solutions Architect exam on the first try thanks to the resources provided."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="join" class="py-24 relative z-10 bg-black/40 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Form decorative elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-accentBlue/10 rounded-full blur-[80px]"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-accentPurple/10 rounded-full blur-[80px]"></div>
+                
+                <div class="text-center mb-10 relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Initialize Your <span class="text-gradient">Journey</span></h2>
+                    <p class="text-gray-400">Join 500+ students building the future of cloud computing.</p>
+                </div>
+
+                <form id="registrationForm" class="relative z-10 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
+                            <input type="text" id="name" required class="w-full input-field rounded-lg px-4 py-3 text-white placeholder-gray-500" placeholder="John Doe">
+                            <p id="nameError" class="text-red-400 text-xs hidden">Please enter your full name.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="roll" class="block text-sm font-medium text-gray-300">Roll Number / Student ID</label>
+                            <input type="text" id="roll" required class="w-full input-field rounded-lg px-4 py-3 text-white placeholder-gray-500" placeholder="e.g. CS2024001">
+                            <p id="rollError" class="text-red-400 text-xs hidden">Roll number is required.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-gray-300">College Email Address</label>
+                        <input type="email" id="email" required class="w-full input-field rounded-lg px-4 py-3 text-white placeholder-gray-500" placeholder="john.doe@college.edu">
+                        <p id="emailError" class="text-red-400 text-xs hidden">Please enter a valid email address.</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="track" class="block text-sm font-medium text-gray-300">Primary Track of Interest</label>
+                        <select id="track" class="w-full input-field rounded-lg px-4 py-3 text-gray-300 appearance-none">
+                            <option value="aws">AWS Infrastructure</option>
+                            <option value="gcp">Google Cloud Data</option>
+                            <option value="azure">Azure & Enterprise</option>
+                            <option value="devops">DevOps & CI/CD</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white font-bold text-lg py-4 rounded-xl shadow-lg mt-4 flex items-center justify-center gap-2 group">
+                        <span>Deploy Application</span>
+                        <i class="fa-solid fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    
+                    <div id="successMessage" class="hidden bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-lg text-center mt-4 text-sm font-medium">
+                        <i class="fa-solid fa-circle-check mr-2"></i> Application submitted successfully! Welcome to the club.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 relative z-10 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cloud text-xl text-accentBlue"></i>
+                    <span class="font-bold text-xl">Cloud<span class="text-gray-400">Club</span></span>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-accentBlue transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-accentPurple transition-colors"><i class="fa-brands fa-discord text-xl"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-blue-500 transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-pink-500 transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+            <div class="text-center mt-8 text-gray-600 text-sm">
+                &copy; 2024 Cloud Computing Club. Built for the future.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-darkBg/95');
+                navbar.classList.remove('glass-nav');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-darkBg/95');
+                navbar.classList.add('glass-nav');
+            }
+        });
+
+        // Form Validation
+        const form = document.getElementById('registrationForm');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Name validation
+            const name = document.getElementById('name');
+            const nameError = document.getElementById('nameError');
+            if(name.value.trim() === '') {
+                nameError.classList.remove('hidden');
+                name.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                nameError.classList.add('hidden');
+                name.classList.remove('border-red-500');
+            }
+
+            // Roll validation
+            const roll = document.getElementById('roll');
+            const rollError = document.getElementById('rollError');
+            if(roll.value.trim() === '') {
+                rollError.classList.remove('hidden');
+                roll.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                rollError.classList.add('hidden');
+                roll.classList.remove('border-red-500');
+            }
+
+            // Email validation
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailRegex.test(email.value)) {
+                emailError.classList.remove('hidden');
+                email.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                emailError.classList.add('hidden');
+                email.classList.remove('border-red-500');
+            }
+
+            // Success
+            if (isValid) {
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                
+                // Show loading state
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Deploying...';
+                btn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    document.getElementById('successMessage').classList.remove('hidden');
+                    form.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.add('hidden');
+                    }, 5000);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
